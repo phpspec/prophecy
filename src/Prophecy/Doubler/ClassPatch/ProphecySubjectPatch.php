@@ -15,8 +15,9 @@ use Prophecy\Doubler\Generator\Node\ArgumentNode;
 use Prophecy\Doubler\Generator\Node\ArgumentTypeNode;
 use Prophecy\Doubler\Generator\Node\ClassNode;
 use Prophecy\Doubler\Generator\Node\MethodNode;
-use Prophecy\Doubler\Generator\Node\Type\ObjectType;
+use Prophecy\Doubler\Generator\Node\PropertyNode;
 use Prophecy\Doubler\Generator\Node\PropertyTypeNode;
+use Prophecy\Doubler\Generator\Node\Type\ObjectType;
 
 /**
  * Add Prophecy functionality to the double.
@@ -47,9 +48,11 @@ class ProphecySubjectPatch implements ClassPatchInterface
     {
         $node->addInterface('Prophecy\Prophecy\ProphecySubjectInterface');
         $node->addProperty(
-            'objectProphecyClosureContainer',
-            'private',
-            new PropertyTypeNode('Prophecy\Doubler\ObjectProphecyClosureContainer')
+            new PropertyNode(
+                'objectProphecyClosureContainer',
+                'private',
+                new PropertyTypeNode('Prophecy\Doubler\ObjectProphecyClosureContainer')
+            )
         );
 
         foreach ($node->getMethods() as $name => $method) {
@@ -57,8 +60,8 @@ class ProphecySubjectPatch implements ClassPatchInterface
 
             if ('__construct' === $methodName) {
                 $method->setCode(
-                    $method->getCode() .
                     '$this->objectProphecyClosureContainer = new \Prophecy\Doubler\ObjectProphecyClosureContainer();'
+                    .$method->getCode()
                 );
 
                 continue;
