@@ -1,6 +1,17 @@
 Unreleased
 ==========
 
+1.27.0
+======
+
+**Added:**
+
+* Add support for PHP 8.6 (@maks-oleksyuk)
+
+**Fixed:**
+
+* Fix deprecation for doubled destructors returning a value in PHP 8.6 (@andypost)
+
 1.26.1
 ======
 
