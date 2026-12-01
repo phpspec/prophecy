@@ -50,7 +50,7 @@ class TypeToken implements TokenInterface
         $type = [
             'integer' => 'int',
             'long' => 'int',
-            'double' => 'float'
+            'double' => 'float',
         ][$this->type] ?? $this->type;
         $checker = "is_{$type}";
         if (function_exists($checker)) {
