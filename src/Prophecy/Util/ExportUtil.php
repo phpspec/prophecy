@@ -169,6 +169,13 @@ class ExportUtil
         if (is_object($value)) {
             $class = get_class($value);
 
+            if ($value instanceof \Closure) {
+                // Do not dump the closure's captured variables or bound
+                // object: they can be arbitrarily large and are not useful
+                // when presenting a failed expectation.
+                return sprintf('%s#%d Object', $class, spl_object_id($value));
+            }
+
             if ($processed->contains($value)) {
                 return sprintf('%s#%d Object', $class, spl_object_id($value));
             }
