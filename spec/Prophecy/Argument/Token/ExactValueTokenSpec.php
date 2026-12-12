@@ -136,7 +136,7 @@ class ExactValueTokenSpec extends ObjectBehavior
         $objHash = sprintf('exact(%s#%s',
             get_class($object->getWrappedObject()),
             spl_object_id($object->getWrappedObject())
-        )." Object (\n    'objectProphecyClosure' => Closure#%s Object (\n        0 => Closure#%s Object\n    )\n))";
+        )." Object (\n    'objectProphecyClosure' => Closure#%s Object\n))";
 
         $this->beConstructedWith($object);
 
