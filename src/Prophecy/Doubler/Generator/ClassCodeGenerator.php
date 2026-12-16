@@ -62,15 +62,13 @@ class ClassCodeGenerator
 
     private function generateProperty(Node\PropertyNode $property): string
     {
-        $type = ($type = ((string) $property->getTypeNode())) ? $type.' ' : '';
+        $type = $property->getTypeNode();
 
-        $php = sprintf("%s %s%s;",
+        return sprintf('%s %s$%s;',
             $property->getVisibility(),
-            $type,
-            '$'.$property->getName()
+            null !== $type ? $type.' ' : '',
+            $property->getName()
         );
-
-        return $php;
     }
 
     private function generateMethod(Node\MethodNode $method): string

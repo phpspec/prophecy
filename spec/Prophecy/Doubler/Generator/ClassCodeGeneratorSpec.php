@@ -33,8 +33,8 @@ class ClassCodeGeneratorSpec extends ObjectBehavior
         $class->getInterfaces()->willReturn(array(
             'Prophecy\Doubler\Generator\MirroredInterface', 'ArrayAccess', 'ArrayIterator',
         ));
-        $name = new PropertyNode('name', 'public', new BuiltinType('mixed'));
-        $email = new PropertyNode('email', 'private', new BuiltinType('mixed'));
+        $name = new PropertyNode('name', 'public');
+        $email = new PropertyNode('email', 'private', new BuiltinType('string'));
         $class->getPropertyNodes()->willReturn(array('name' => $name, 'email' => $email));
         $class->getMethods()->willReturn(array($method1, $method2, $method3, $method4, $method5));
         $class->isReadOnly()->willReturn(false);
@@ -123,8 +123,8 @@ class ClassCodeGeneratorSpec extends ObjectBehavior
         $expected = <<<'PHP'
 namespace  {
 class CustomClass extends \RuntimeException implements \Prophecy\Doubler\Generator\MirroredInterface, \ArrayAccess, \ArrayIterator {
-public mixed $name;
-private mixed $email;
+public $name;
+private string $email;
 
 public static function getName(array $fullname, \ReflectionClass $class, object $instance): string|null {
 return $this->name;

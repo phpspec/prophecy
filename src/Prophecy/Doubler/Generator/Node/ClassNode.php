@@ -11,7 +11,6 @@
 
 namespace Prophecy\Doubler\Generator\Node;
 
-use Prophecy\Doubler\Generator\Node\Type\BuiltinType;
 use Prophecy\Exception\Doubler\MethodNotExtendableException;
 use Prophecy\Exception\InvalidArgumentException;
 
@@ -106,13 +105,13 @@ class ClassNode
      *
      * @phpstan-return array<string, 'public'|'private'|'protected'>
      *
-     * @deprecated
+     * @deprecated since 1.28, use getPropertyNodes() instead
      */
     public function getProperties()
     {
         trigger_deprecation(
             'phpspec/prophecy',
-            '1.24',
+            '1.28',
             'Use getPropertyNodes() instead. It allows you to retrieve the type as well as visibility.'
         );
 
@@ -132,9 +131,16 @@ class ClassNode
     }
 
     /**
+     * Passing the property name and visibility is deprecated, pass a PropertyNode instead.
+     *
+     * @param PropertyNode|string $property
+     * @param string              $visibility Only used when passing the property name (deprecated)
+     *
+     * @return void
+     *
      * @phpstan-param 'public'|'private'|'protected' $visibility
      */
-    public function addProperty(PropertyNode|string $property, string $visibility = 'public'): void
+    public function addProperty($property, $visibility = 'public')
     {
         if ($property instanceof PropertyNode) {
             $this->properties[$property->getName()] = $property;
@@ -144,8 +150,10 @@ class ClassNode
 
         trigger_deprecation(
             'phpspec/prophecy',
-            '1.24',
-            'The method addProperty() now expects a PropertyNode object instead of a string'
+            '1.28',
+            'Passing a property name to %s::addProperty() is deprecated, pass a %s instead.',
+            self::class,
+            PropertyNode::class
         );
 
         $visibility = strtolower($visibility);
@@ -156,9 +164,7 @@ class ClassNode
             ));
         }
 
-        $propertyNode = new PropertyNode($property, $visibility, new BuiltinType('mixed'));
-
-        $this->properties[$property] = $propertyNode;
+        $this->properties[$property] = new PropertyNode($property, $visibility);
     }
 
     /**

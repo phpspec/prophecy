@@ -132,6 +132,16 @@ class ClassNodeSpec extends ObjectBehavior
         ));
     }
 
+    function it_creates_untyped_property_nodes_with_the_deprecated_api()
+    {
+        $this->addProperty('title');
+        $this->addProperty('text', 'private');
+        $this->getPropertyNodes()->shouldBeLike(array(
+            'title' => new PropertyNode('title', 'public'),
+            'text'  => new PropertyNode('text', 'private'),
+        ));
+    }
+
     function it_is_able_to_have_properties()
     {
         $prop1 = new PropertyNode('title', 'public', new BuiltinType('string'));

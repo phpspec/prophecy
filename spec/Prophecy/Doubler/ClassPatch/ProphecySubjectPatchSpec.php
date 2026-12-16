@@ -37,7 +37,7 @@ class ProphecySubjectPatchSpec extends ObjectBehavior
                 'private',
                 new ObjectType('Prophecy\Doubler\ObjectProphecyClosureContainer')
             )
-        );
+        )->shouldBeCalled();
 
         $node->getMethods()->willReturn(array());
         $node->hasMethod(Argument::any())->willReturn(false);
@@ -63,7 +63,7 @@ class ProphecySubjectPatchSpec extends ObjectBehavior
                 'private',
                 new ObjectType('Prophecy\Doubler\ObjectProphecyClosureContainer')
             )
-        );
+        )->willReturn(null);
 
         $node->hasMethod(Argument::any())->willReturn(false);
         $node->addMethod(Argument::type('Prophecy\Doubler\Generator\Node\MethodNode'), true)->willReturn(null);

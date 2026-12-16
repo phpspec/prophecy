@@ -24,12 +24,14 @@ final class PropertyNode
     /** @phpstan-var 'public'|'private'|'protected' */
     private string $visibility;
 
-    private TypeInterface $typeNode;
+    private ?TypeInterface $typeNode;
 
     /**
+     * @param TypeInterface|null $typeNode The property type, null for an untyped property
+     *
      * @phpstan-param 'public'|'private'|'protected' $visibility
      */
-    public function __construct(string $name, string $visibility, TypeInterface $typeNode)
+    public function __construct(string $name, string $visibility = 'public', ?TypeInterface $typeNode = null)
     {
         if (!\in_array($visibility, array('public', 'private', 'protected'), true)) {
             throw new InvalidArgumentException(sprintf(
@@ -47,7 +49,7 @@ final class PropertyNode
         return $this->name;
     }
 
-    public function getTypeNode(): TypeInterface
+    public function getTypeNode(): ?TypeInterface
     {
         return $this->typeNode;
     }
