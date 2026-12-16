@@ -34,9 +34,7 @@ class ClassCodeGeneratorSpec extends ObjectBehavior
             'Prophecy\Doubler\Generator\MirroredInterface', 'ArrayAccess', 'ArrayIterator',
         ));
         $name = new PropertyNode('name', 'public', new BuiltinType('mixed'));
-        $name->setVisibility('public');
-        $email = new PropertyNode('email', 'public', new BuiltinType('mixed'));
-        $email->setVisibility('private');
+        $email = new PropertyNode('email', 'private', new BuiltinType('mixed'));
         $class->getPropertyNodes()->willReturn(array('name' => $name, 'email' => $email));
         $class->getMethods()->willReturn(array($method1, $method2, $method3, $method4, $method5));
         $class->isReadOnly()->willReturn(false);

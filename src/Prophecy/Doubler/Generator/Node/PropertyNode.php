@@ -31,52 +31,32 @@ final class PropertyNode
      */
     public function __construct(string $name, string $visibility, TypeInterface $typeNode)
     {
+        if (!\in_array($visibility, array('public', 'private', 'protected'), true)) {
+            throw new InvalidArgumentException(sprintf(
+                '`%s` property visibility is not supported.', $visibility
+            ));
+        }
+
         $this->name = $name;
-        $this->setVisibility($visibility);
+        $this->visibility = $visibility;
         $this->typeNode = $typeNode;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return TypeInterface
-     */
     public function getTypeNode(): TypeInterface
     {
         return $this->typeNode;
     }
 
     /**
-     * @return string
-     *
      * @phpstan-return 'public'|'private'|'protected'
      */
     public function getVisibility(): string
     {
         return $this->visibility;
-    }
-
-    /**
-     * @param string $visibility
-     *
-     * @return void
-     *
-     * @phpstan-param 'public'|'private'|'protected' $visibility
-     */
-    public function setVisibility(string $visibility): void
-    {
-        if (!\in_array($visibility, array('public', 'private', 'protected'), true)) {
-            throw new InvalidArgumentException(sprintf(
-                '`%s` method visibility is not supported.', $visibility
-            ));
-        }
-
-        $this->visibility = $visibility;
     }
 }
