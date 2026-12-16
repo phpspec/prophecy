@@ -58,11 +58,6 @@ class ProphecySubjectPatch implements ClassPatchInterface
             $methodName = strtolower($name);
 
             if ('__construct' === $methodName) {
-                $method->setCode(
-                    '$this->objectProphecyClosureContainer = new \Prophecy\Doubler\ObjectProphecyClosureContainer();'
-                    .$method->getCode()
-                );
-
                 continue;
             }
 
@@ -81,7 +76,10 @@ class ProphecySubjectPatch implements ClassPatchInterface
         $prophecyArgument = new ArgumentNode('prophecy');
         $prophecyArgument->setTypeNode(new ArgumentTypeNode(new ObjectType('Prophecy\Prophecy\ProphecyInterface')));
         $prophecySetter->addArgument($prophecyArgument);
+        // The container is initialized lazily rather than in the constructor, as the constructor
+        // is bypassed when the double gets instantiated without calling it (e.g. final constructor).
         $prophecySetter->setCode(<<<PHP
+\$this->objectProphecyClosureContainer ??= new \\Prophecy\\Doubler\\ObjectProphecyClosureContainer();
 if (null === \$this->objectProphecyClosureContainer->closure) {
     \$this->objectProphecyClosureContainer->closure = static function () use (\$prophecy) {
         return \$prophecy;
