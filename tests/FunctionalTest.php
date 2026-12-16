@@ -2,7 +2,10 @@
 
 namespace Tests\Prophecy;
 
+use Fixtures\Prophecy\ReadOnlyClass;
+use Fixtures\Prophecy\ReadOnlyClassWithFinalConstructor;
 use Fixtures\Prophecy\ReturningFinalClass;
+use Fixtures\Prophecy\WithFinalConstructor;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Doubler\DoubleInterface;
@@ -58,5 +61,34 @@ class FunctionalTest extends TestCase
         $this->expectExceptionMessage('Cannot create a return value for the method. Configure an explicit return value instead.');
 
         $double->doSomething();
+    }
+
+    #[Test]
+    public function it_can_prophet_readonly_classes(): void
+    {
+        $prophet = new Prophet();
+        $object = $prophet->prophesize(ReadOnlyClass::class);
+
+        $this->assertInstanceOf(ReadOnlyClass::class, $object->reveal());
+    }
+
+    #[Test]
+    public function it_can_stub_methods_of_readonly_classes_with_final_constructor(): void
+    {
+        $prophet = new Prophet();
+        $prophecy = $prophet->prophesize(ReadOnlyClassWithFinalConstructor::class);
+        $prophecy->getFoo()->willReturn(42);
+
+        $this->assertSame(42, $prophecy->reveal()->getFoo());
+    }
+
+    #[Test]
+    public function it_can_stub_methods_of_classes_with_final_constructor(): void
+    {
+        $prophet = new Prophet();
+        $prophecy = $prophet->prophesize(WithFinalConstructor::class);
+        $prophecy->getFoo()->willReturn(42);
+
+        $this->assertSame(42, $prophecy->reveal()->getFoo());
     }
 }

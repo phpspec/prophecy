@@ -1,6 +1,16 @@
 Unreleased
 ==========
 
+**Added:**
+
+* Add support for doubling readonly classes (@WalterWoshid, @Nek-)
+* Add `PropertyNode` to define typed properties on `ClassNode` (@WalterWoshid, @Nek-)
+
+**Deprecated:**
+
+* Passing a property name and visibility to `ClassNode::addProperty()` is deprecated, pass a `PropertyNode` instead
+* `ClassNode::getProperties()` is deprecated, use `ClassNode::getPropertyNodes()` instead
+
 1.27.0
 ======
 
