@@ -20,6 +20,8 @@ use Prophecy\Util\StringUtil;
  */
 class IdenticalValueToken implements TokenInterface
 {
+    // @phpstan-ignore property.onlyWritten (ObjectComparator reads the ID via an array cast when ObjectProphecy compares tokens.)
+    private ?int $objectId;
     private $value;
     /**
      * @var string|null
@@ -34,6 +36,7 @@ class IdenticalValueToken implements TokenInterface
      */
     public function __construct($value, ?StringUtil $util = null)
     {
+        $this->objectId = is_object($value) ? spl_object_id($value) : null;
         $this->value = $value;
         $this->util  = $util ?: new StringUtil();
     }
